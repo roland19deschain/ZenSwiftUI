@@ -21,6 +21,17 @@ import ZenUIKit
 		XCTAssertEqual(builds, 1)
 	}
 	
+	// MARK: - Stretchy
+	
+	func testStretchyScale() {
+		let scale = StretchyScale()
+		XCTAssertEqual(scale.factor(height: 100, minY: -50), 1)
+		XCTAssertEqual(scale.factor(height: 100, minY: 50), 1.5)
+		// A view without height used to get an infinite or NaN scale.
+		XCTAssertEqual(scale.factor(height: 0, minY: 20), 1)
+		XCTAssertEqual(scale.factor(height: 0, minY: 0), 1)
+	}
+	
 	// MARK: - Secure
 	
 	#if os(iOS)
