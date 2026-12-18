@@ -2,6 +2,17 @@ import SwiftUI
 
 public extension Color {
 	
+	/// Creates a color from a hexadecimal RGB value.
+	///
+	/// ```swift
+	/// Color(hex: 0xFF8800) // orange
+	/// Color(hex: 0x000000, opacity: 0.5) // semi-transparent black
+	/// ```
+	///
+	/// - Parameters:
+	///   - hex: The color as `0xRRGGBB`.
+	///   - opacity: The opacity, from `0` to `1`.
+	///   - colorSpace: The color space of the components.
 	init(
 		hex: UInt,
 		opacity: Double = 1,
@@ -19,6 +30,19 @@ public extension Color {
 		)
 	}
 	
+	/// Creates a color from a hexadecimal string.
+	///
+	/// Leading and trailing characters that are not letters or digits, such as `#`, are ignored.
+	/// The supported formats are `RGB`, `RRGGBB` and `AARRGGBB` (the alpha component comes first).
+	///
+	/// ```swift
+	/// Color(hex: "#F80") // orange
+	/// Color(hex: "80FF8800") // semi-transparent orange
+	/// ```
+	///
+	/// - Parameters:
+	///   - hex: The hexadecimal string.
+	///   - colorSpace: The color space of the components.
 	init(
 		hex: String,
 		colorSpace: RGBColorSpace = .sRGB
@@ -41,7 +65,7 @@ public extension Color {
 			colorSpace,
 			red: Double(r) / 255,
 			green: Double(g) / 255,
-			blue:  Double(b) / 255,
+			blue: Double(b) / 255,
 			opacity: Double(a) / 255
 		)
 	}

@@ -5,10 +5,16 @@ import SwiftUI
 public extension View {
 	
 	/// Applies the given transform if the given condition evaluates to `true`.
+	///
+	/// ```swift
+	/// Text("Title")
+	/// 	.if(isHighlighted) { $0.foregroundStyle(.red) }
+	/// ```
+	///
 	/// - Parameters:
 	///   - condition: The condition to evaluate.
-	///   - transform: The transform to apply to the source `View`.
-	/// - Returns: Either the original `View` or the modified `View` if the condition is `true`.
+	///   - transform: The transform to apply to the view.
+	/// - Returns: The transformed view if the condition is `true`, otherwise the original view.
 	@ViewBuilder func `if`<Content: View>(
 		_ condition: Bool,
 		transform: (Self) -> Content
@@ -20,13 +26,18 @@ public extension View {
 		}
 	}
 	
-	/// Applies the`trueTransform` if the given condition evaluates to `true`,
-	/// otherwise, applies `falseTransform`.
+	/// Applies one of the given transforms depending on the given condition.
+	///
+	/// ```swift
+	/// Text("Title")
+	/// 	.if(isCompact) { $0.font(.body) } else: { $0.font(.title) }
+	/// ```
+	///
 	/// - Parameters:
 	///   - condition: The condition to evaluate.
-	///   - trueTransform: The transform to apply to the source `View` if the given condition evaluates to `true`.
-	///   - falseTransform: The transform to apply to the source `View` if the given condition evaluates to `false`.
-	/// - Returns: The `View` modified depending on the condition.
+	///   - trueTransform: The transform to apply to the view if the condition is `true`.
+	///   - falseTransform: The transform to apply to the view if the condition is `false`.
+	/// - Returns: The view transformed depending on the condition.
 	@ViewBuilder func `if`<Content: View>(
 		_ condition: Bool,
 		trueTransform: (Self) -> Content,

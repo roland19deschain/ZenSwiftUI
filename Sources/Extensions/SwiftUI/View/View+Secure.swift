@@ -1,15 +1,21 @@
+#if os(iOS)
 import UIKit
 import SwiftUI
 import ZenUIKit
 
+/// A view that hides its content from screenshots and screen recordings.
+///
+/// The content is hosted in a `SecureView` of ZenUIKit. Create it with `View.secure()`.
 public struct SecureViewWrapper<Content: View> {
 	
 	// MARK: - Stored Properties
 	
+	/// The protected content.
 	let content: Content
 	
 	// MARK: - Life Cycle
 	
+	/// Creates a wrapper of the given content.
 	init(@ViewBuilder content: () -> Content) {
 		self.content = content()
 	}
@@ -42,6 +48,16 @@ extension SecureViewWrapper: UIViewRepresentable {
 
 public extension View {
 	
+	/// Hides the view from screenshots and screen recordings: it is visible on the screen,
+	/// but blank in the captured images.
+	///
+	/// ```swift
+	/// Text(cardNumber)
+	/// 	.secure()
+	/// ```
+	///
+	/// - Returns: The protected view.
+	/// - Warning: The protection relies on the private view hierarchy of a secure `UITextField`.
 	func secure() -> some View {
 		SecureViewWrapper {
 			self
@@ -49,3 +65,4 @@ public extension View {
 	}
 	
 }
+#endif

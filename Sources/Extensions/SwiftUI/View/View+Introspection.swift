@@ -1,40 +1,42 @@
+#if os(iOS)
 import SwiftUI
 
 public extension View {
 	
-	/// Returns true if the device is a iPad.
+	/// A Boolean value indicating whether the app runs with the iPad interface idiom.
 	var isPad: Bool {
 		UIDevice.current.userInterfaceIdiom == .pad
 	}
 	
-	/// Returns true if the device is a iPhone.
+	/// A Boolean value indicating whether the app runs with the iPhone interface idiom.
 	var isPhone: Bool {
 		UIDevice.current.userInterfaceIdiom == .phone
 	}
 	
-	/// Returns true if the device is a Apple TV.
+	/// A Boolean value indicating whether the app runs with the Apple TV interface idiom.
 	var isTV: Bool {
 		UIDevice.current.userInterfaceIdiom == .tv
 	}
 	
-	/// Returns true if the device is a Mac.
+	/// A Boolean value indicating whether the app runs with the Mac interface idiom (Mac Catalyst).
 	var isMac: Bool {
 		UIDevice.current.userInterfaceIdiom == .mac
 	}
 	
-	/// Returns true if the device is a vehicle with CarPlay.
+	/// A Boolean value indicating whether the app runs with the CarPlay interface idiom.
 	var isCarPlay: Bool {
 		UIDevice.current.userInterfaceIdiom == .carPlay
 	}
 	
-	/// A Boolean value that indicates whether the device is in a portrait orientation.
+	/// A Boolean value indicating whether the device is in a portrait orientation.
 	var isPortrait: Bool {
 		UIDevice.current.orientation.isPortrait
 	}
 	
-	/// A Boolean value that indicates whether the device is in a landscape orientation.
+	/// A Boolean value indicating whether the device is in a landscape orientation.
 	var isLandscape: Bool {
 		UIDevice.current.orientation.isLandscape
 	}
 	
 }
+#endif

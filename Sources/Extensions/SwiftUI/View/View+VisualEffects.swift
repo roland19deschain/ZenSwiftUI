@@ -2,9 +2,18 @@ import SwiftUI
 
 public extension View {
 	
-	/// Applies a stretchy scroll effect to the view.
-	/// - Returns: A modified view with stretch-on-scroll behavior.
-	@available(iOS 17.0, *)
+	/// The view that stretches from its bottom edge when a scroll view is pulled down beyond its top.
+	///
+	/// Use it for a header image at the top of a scroll view.
+	///
+	/// ```swift
+	/// ScrollView {
+	/// 	Image(.header)
+	/// 		.resizable()
+	/// 		.scaledToFill()
+	/// 		.stretchy
+	/// }
+	/// ```
 	var stretchy: some View {
 		visualEffect { effect, geometry in
 			let positiveOffset: CGFloat = max(

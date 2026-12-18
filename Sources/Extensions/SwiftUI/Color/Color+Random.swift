@@ -2,7 +2,7 @@ import SwiftUI
 
 public extension Color {
 	
-	/// Returns an opaque color (alpha 1) with random RGB values.
+	/// A new opaque color with random red, green and blue components.
 	static var opaqueRandom: Self {
 		Color(
 			red: .random(in: 0...1),
@@ -12,7 +12,7 @@ public extension Color {
 		)
 	}
 	
-	/// Return a color with random RGB and alpha values.
+	/// A new color with random red, green, blue and opacity components.
 	static var transparentRandom: Self {
 		Color(
 			red: .random(in: 0...1),
