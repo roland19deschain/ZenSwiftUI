@@ -26,21 +26,44 @@ public struct SecureViewWrapper<Content: View> {
 
 extension SecureViewWrapper: UIViewRepresentable {
 	
-	public func makeUIView(context: Context) -> UIView {
-		let hostingController = UIHostingController(rootView: content)
-		guard
-			let uiView = hostingController.view,
-			let secureView = SecureView(uiView)
-		else {
-			assertionFailure("Failed to initialize SecureView")
-			return UIView()
-		}
-		uiView.backgroundColor = .clear
-		uiView.isOpaque = false
-		return secureView
+	public func makeCoordinator() -> Coordinator {
+		Coordinator(content: content)
 	}
 	
-	public func updateUIView(_ uiView: UIView, context: Context) {}
+	public func makeUIView(context: Context) -> UIView {
+		let hostedView: UIView = context.coordinator.hostingController.view
+		hostedView.backgroundColor = .clear
+		hostedView.isOpaque = false
+		// The protection relies on a private view hierarchy: if it is unavailable, the content is shown unprotected.
+		return SecureView(hostedView) ?? hostedView
+	}
+	
+	public func updateUIView(_ uiView: UIView, context: Context) {
+		context.coordinator.hostingController.rootView = content
+	}
+	
+}
+
+// MARK: - Coordinator
+
+public extension SecureViewWrapper {
+	
+	/// Keeps the hosting controller of the protected content, so that the content is updated.
+	@MainActor final class Coordinator {
+		
+		// MARK: - Stored Properties
+		
+		/// The hosting controller of the protected content.
+		let hostingController: UIHostingController<Content>
+		
+		// MARK: - Life Cycle
+		
+		/// Creates a coordinator that hosts the given content.
+		init(content: Content) {
+			hostingController = UIHostingController(rootView: content)
+		}
+		
+	}
 	
 }
 
@@ -50,6 +73,9 @@ public extension View {
 	
 	/// Hides the view from screenshots and screen recordings: it is visible on the screen,
 	/// but blank in the captured images.
+	///
+	/// The protected content is updated together with the view. If the protection is unavailable,
+	/// the content is shown unprotected.
 	///
 	/// ```swift
 	/// Text(cardNumber)
