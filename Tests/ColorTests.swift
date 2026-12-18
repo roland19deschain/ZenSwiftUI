@@ -17,6 +17,14 @@ final class ColorTests: XCTestCase {
 		assertColor(Color(hex: "#80FF8800"), red: 255, green: 0x88, blue: 0, alpha: 0x80)
 	}
 	
+	func testInvalidHexStringIsTransparent() {
+		// The scanner used to stop at the first invalid character ("FFGG00" was blue),
+		// and a string of another length produced an almost transparent dark color.
+		assertColor(Color(hex: "FFGG00"), red: 0, green: 0, blue: 0, alpha: 0)
+		assertColor(Color(hex: "12345"), red: 0, green: 0, blue: 0, alpha: 0)
+		assertColor(Color(hex: ""), red: 0, green: 0, blue: 0, alpha: 0)
+	}
+	
 	// MARK: - Random
 	
 	func testRandomColors() {
